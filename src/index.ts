@@ -33,11 +33,9 @@ export function detectMachineTranslation(): () => void {
   ] as const;
 
   const map = new Map<Element, Set<string>>();
-
-  for (const { attribute, element } of strategies) {
-    (map.get(element) ?? map.set(element, new Set()).get(element))?.add(attribute);
-  }
-
+  strategies.map(({ attribute, element }) =>
+    (map.get(element) ?? map.set(element, new Set()).get(element))?.add(attribute),
+  );
   let timer: ReturnType<typeof requestAnimationFrame> | undefined;
 
   function onMutate(): void {
