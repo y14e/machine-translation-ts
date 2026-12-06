@@ -44,7 +44,7 @@ export function detectMachineTranslation(): () => void {
     }
 
     timer = requestAnimationFrame(() => {
-      if (!strategies.some((s) => s.test())) {
+      if (!strategies.some((strategy) => strategy.test())) {
         return;
       }
 
