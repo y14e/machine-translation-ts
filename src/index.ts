@@ -18,7 +18,7 @@ export function detectMachineTranslation(): () => void {
     {
       attribute: 'class',
       element: root,
-      test: () => [...root.classList].some((className) => /translated-(ltr|rtl)/.test(className)),
+      test: () => [...root.classList].some((c) => /translated-(ltr|rtl)/.test(c)),
     },
     {
       attribute: '_msttexthash',
@@ -44,7 +44,7 @@ export function detectMachineTranslation(): () => void {
     }
 
     timer = requestAnimationFrame(() => {
-      if (!strategies.some((strategy) => strategy.test())) {
+      if (!strategies.some((s) => s.test())) {
         return;
       }
 
