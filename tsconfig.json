@@ -22,7 +22,7 @@
     "verbatimModuleSyntax": true,
 
     // language-and-environment
-    "target": "ES2022",
+    "target": "ESNext",
 
     // completeness
     "skipLibCheck": true
