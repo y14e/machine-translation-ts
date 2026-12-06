@@ -18,7 +18,7 @@ export function detectMachineTranslation(): () => void {
     {
       attribute: 'class',
       element: root,
-      test: () => [...root.classList].some((c) => /translated-(ltr|rtl)/.test(c)),
+      test: () => [...root.classList].some((className) => /translated-(ltr|rtl)/.test(className)),
     },
     {
       attribute: '_msttexthash',
