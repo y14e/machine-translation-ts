@@ -1,6 +1,8 @@
 // https://www.typescriptlang.org/tsconfig/
 {
   "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+
     // type-checking
     "exactOptionalPropertyTypes": true,
     "noImplicitOverride": true,
@@ -22,7 +24,7 @@
     "verbatimModuleSyntax": true,
 
     // language-and-environment
-    "target": "ESNext",
+    "target": "esnext",
 
     // completeness
     "skipLibCheck": true
