@@ -13,7 +13,7 @@ export function detectMachineTranslation(): () => void {
     throw new Error('Missing <title> element');
   }
 
-  const language = new Intl.Locale(navigator.language).language;
+  const { language } = new Intl.Locale(navigator.language);
   const strategies = [
     {
       attribute: 'class',
