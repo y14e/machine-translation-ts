@@ -38,22 +38,14 @@ export function detectMachineTranslation(): () => void {
     map.getOrInsertComputed(element, () => new Set()).add(attribute);
   }
 
-  let timer: ReturnType<typeof requestAnimationFrame> | undefined;
-
   function onMutate(): void {
-    if (timer !== undefined) {
+    if (!strategies.some((v) => v.test())) {
       return;
     }
 
-    timer = requestAnimationFrame(() => {
-      if (!strategies.some((v) => v.test())) {
-        return;
-      }
-
-      window.dispatchEvent(new CustomEvent('machinetranslationdetected'));
-      observer?.disconnect();
-      observer = null;
-    });
+    window.dispatchEvent(new CustomEvent('machinetranslationdetected'));
+    observer?.disconnect();
+    observer = null;
   }
 
   let observer: MutationObserver | null = new MutationObserver(onMutate);
@@ -67,12 +59,6 @@ export function detectMachineTranslation(): () => void {
   return () => {
     observer?.disconnect();
     observer = null;
-
-    if (timer !== undefined) {
-      cancelAnimationFrame(timer);
-      timer = undefined;
-    }
-
     map.clear();
     isInitialized = false;
   };
